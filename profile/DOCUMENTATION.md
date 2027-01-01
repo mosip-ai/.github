@@ -77,7 +77,7 @@ Each advantage comes from a decision in the design, not from a promise. With acc
 | Advantage | The decision behind it | What it gives you |
 | --- | --- | --- |
 | **Evidence first** | Code calculates the evidence. The model may only choose among causes that the evidence supports, and code checks every claim | A report you can verify line by line |
-| **Useful without an AI model** | Fixed rules find what is unusual, and a catalogue of 40 kinds of errors explains the log. The model names the cause and puts it into words | You can start before you have approved a model |
+| **Useful without an AI model** | Fixed rules find what is unusual, and a catalogue of 40 kinds of errors explains the log. If the log shows a fault, they name its cause. The model explains causes that the log does not show, and words the report | You can start before you have approved a model |
 | **Private at the source** | The add-on rewrites each log message from approved texts at the MOSIP site and drops the rest | Free log text never leaves the site |
 | **Free choice of model** | One standard interface, a benchmark to measure a model first, and an end date for its approval | You can change the model without changing code, and run it on your own hardware |
 | **Suggests, never acts** | No component can change registrations, settings or services of MOSIP | A wrong result stays a suggestion until a person acts on it |
@@ -312,7 +312,7 @@ sequenceDiagram
 ```
 
 - **State:** after each step the investigation is saved. If its instance stops, another one goes on.
-- **No model, or the model fails:** the report shows what is unusual, its evidence, the log errors explained by rules, and the reason why no cause is named.
+- **No model, or the model fails:** the report shows what is unusual, its evidence, and the log errors explained by rules. If the log shows a fault, its cause is named and the report goes to a reviewer. If not, the report gives the reason why no cause is named.
 - **A claim without evidence** is refused once and explained again. If it fails again, it is left out.
 - **Too long:** an investigation ends after 5 minutes at most, the log search at the site after 60 seconds. Both are settings.
 
@@ -620,7 +620,7 @@ Ready. Web pages: https://localhost:8090, simulator: http://localhost:8099
 2. Open `https://localhost:8443` and `https://localhost:8090` once and accept the local certificates. Sign in as `first-person`.
 3. Open the simulator at `http://localhost:8099` and switch on a fault.
 4. Watch the stage turn red in the **Live flow**, without a reload.
-5. Wait about three minutes, then select **Find the cause**. Without a model, the report shows what is unusual and its evidence, but no written cause.
+5. Wait about three minutes, then select **Find the cause**. Without a model, the report shows what is unusual and its evidence. It names a cause only if the log shows one.
 6. Sign in as `second-person` in a private window and review the report. The person who asked cannot do it.
 
 **Stop it, or delete everything**
@@ -834,7 +834,7 @@ aip https://localhost:8080/api/v1/investigations/<id>
 }
 ```
 
-Without a model, the report says what is unusual and why it thinks so. With a model, `findings` also names the most likely cause in words, with the numbers of its evidence.
+Without a model, the report says what is unusual and why it thinks so, and `findings` stays empty. If the log shows a fault, the rules name its cause in `diagnoses`. With a model, `findings` also names the most likely cause in words, with the numbers of its evidence.
 
 **Ask the documents**
 
@@ -1083,7 +1083,7 @@ Most installations set about 30 values. The rest have defaults that you can leav
 | Which MOSIP sites are connected | `aip-gateway.sites`, `aip-console.sites`, `profile.site.site` | No site can be used. The name must be the same in all three |
 | Where the database, broker and login system are | `database.url`, `broker.*`, `login.*` of each service | The chart refuses to install |
 | Who may connect to what | `networkPolicy.*` of each service | The chart refuses the required ones. Every other connection is blocked |
-| Which language model, and until when | `model.url`, `model.name`, `model.approvedUntil` | Reports show evidence without a written cause, and questions get passages without a written answer |
+| Which language model, and until when | `model.url`, `model.name`, `model.approvedUntil` | Reports name a cause only if the log shows one, and questions get passages without a written answer |
 | What the model may receive | `model.sends.*`, `model.suggestSolutions` | Names of exceptions and places in the code are sent, passages of documents are not |
 | The time zone of the site | `timeZone` of capacity and risk | Days begin at midnight UTC |
 | How long data is kept | `retention.*`, `keep.*` | The defaults below |
@@ -1213,7 +1213,7 @@ Applies to **Kubernetes**.
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `model.url` | Language model with the chat interface of OpenAI | `""` | `https://.../v1` | No | `https://models.example/v1` | Without it, reports show what is unusual and its evidence, but name no cause in words |
+| `model.url` | Language model with the chat interface of OpenAI | `""` | `https://.../v1` | No | `https://models.example/v1` | Without it, reports show what is unusual and its evidence, and name a cause only if the log shows one |
 | `model.name` | Name of the model on that server | `""` | Text | Conditional: with the address | `example-model` | Measure a model before you use it |
 | `model.approvedUntil` | Last day on which it may be used | `""` | `"YYYY-MM-DD"`, in quotation marks | Conditional: with the address | `"2027-06-30"` | After this day the model is no longer asked |
 | `model.timeout` | Longest time for one answer | `90s` | Seconds or minutes | No | `120s` | Small hardware needs more |
@@ -1623,13 +1623,13 @@ Applies to **all**.
 | `aip.operations.limits.site-answer` | Wait for a log search at the site | `60s` | Time span | No | | |
 | `aip.operations.limits.rounds` | How often more evidence is collected | `2` | Number | No | | |
 | `aip.operations.limits.explanations` | Tries of the model to explain | `2` | Number | No | | |
-| `aip.operations.limits.usual-window` | Time before the problem that counts as usual | `1h` | Time span | No | `10m` in the demo | |
+| `aip.operations.limits.usual-window` | Time that is looked at if the question names none | `1h` | Time span | No | `10m` in the demo | |
 | `aip.operations.rules.now` | What counts as the present | `5m` | Time span | No | `1m` in the demo | |
 | `aip.operations.rules.stuck-messages` | Waiting messages from which a stage that finishes nothing is stuck | `5` | 1 or more | No | | |
 | `aip.operations.rules.long-queue` | Waiting messages from which a queue is long | `50` | 1 or more | No | | |
 | `aip.operations.rules.much-more` | How many times more than usual is much more | `3` | Above 1 | No | | |
 | `aip.operations.rules.much-less` | Share of the usual that is much less | `0.2` | Between 0 and 1 | No | | |
-| `aip.operations.rules.busy-per-minute` | Work in a minute from which a stop is noticed | `10` | Number | No | | |
+| `aip.operations.rules.busy-per-minute` | Fewest messages or requests in a minute for noticing a peak or a stop | `10` | Number | No | | |
 | `aip.operations.rules.near-limit` | Share of a limit that is close to it | `0.9` | Above 0 | No | | |
 | `aip.operations.rules.near-full` | The same for storage | `0.85` | Above 0 | No | | |
 | `aip.operations.rules.many-errors` | Errors that are many | `10` | 1 or more | No | | |
