@@ -627,8 +627,11 @@ Ready. Web pages: https://localhost:8090, simulator: http://localhost:8099
 
 ```bash
 docker compose stop                                 # keep everything
-docker compose --profile setup down --volumes       # delete all data of the demo
+docker compose --profile setup down --volumes       # remove the demo. Databases in your own PostgreSQL stay
+./start-fresh.sh                                    # delete all data and start again. It asks first
 ```
+
+On Windows, `start-fresh.cmd` does the same. It has not been tried on Windows yet.
 
 The demo guide in `aip-deployment/demo` has a 40-minute tour. It can also play your own log files, which are masked first and stay on your computer. **They can hold personal data, so ask who is responsible for it first.**
 
@@ -855,10 +858,11 @@ A question without an approved source gets `"status": "NO_SOURCE"` and no invent
 
 | Status | Code | Meaning | What to do |
 | --- | --- | --- | --- |
-| 400 | none | The request does not fit the API file | Compare it with the API file |
+| 400 | `invalid-request` | The request does not fit the API file | Compare it with the API file |
 | 401 | `login-required` | No token, or it has ended | Get a new one |
 | 403 | `not-allowed` | The role of this account does not allow it | Use an account with the right role |
-| 404 | `not-found` | For example a site that has never reported | Check the name |
+| 404 | `not-found` | For example an address that does not exist, or a site that has never reported | Check the name |
+| 405, 415 | `method-not-allowed`, `unsupported-media-type` | Wrong method, or a content type that is not accepted | Compare it with the API file |
 | 409, 422 | varies | The state or the content does not allow it, for example a question that seems to hold personal data | Read `detail` |
 | 413 | `request-too-large` | More than 64 KB, or 22 MB for documents | Send less |
 | 429 | `too-many-requests`, `daily-limit` | More requests in a minute, or more document checks in a day, than allowed | Wait, then try again |
@@ -1185,7 +1189,7 @@ Applies to **Kubernetes**. It has no database and no broker, so only the values 
 | `simulatedSites` | Those whose data is invented | `[]` | Names out of `sites` | No | `[training]` | Every page then says that this is no live site |
 | `login.issuerUri` | Login system, called by the browser | `""` | `https://...` | Yes | `https://login.example/realms/aip` | Must be reachable from the browsers of your users |
 | `login.clientId` | Public client of the pages | `aip-console` | Letters, digits, `.`, `_`, `-` | No | `aip-console` | Needs PKCE with `S256`. It has no secret |
-| `gatewayUrl` | Address of the gateway | `https://aip-gateway.aip.svc` | `https://host[:port]` | Yes | `https://aip-gateway.aip-edge.svc` | **Change it** if the namespace is not `aip`. The name must be in the certificate of the gateway |
+| `gatewayUrl` | Address of the gateway | `https://aip-gateway.aip-edge.svc` | `https://host[:port]` | Yes | `https://aip-gateway.aip-edge.svc` | **Change it** if the namespace is not `aip-edge`. The name must be in the certificate of the gateway |
 | `tlsSecret` | Secret with `tls.crt`, `tls.key` and `ca.crt` | `aip-console-tls` | Secret name | Yes | | |
 | `replicas` | Number of pods | `2` | 2 or more | No | `3` | |
 | `resources.requests` | Reserved | `{ cpu: 100m, memory: 64Mi }` | Quantities | No | | |
@@ -1809,12 +1813,12 @@ Applies to **all**.
 | --- | --- | --- | --- | --- | --- | --- |
 | `DEMO_DATA` | What the demo shows after a start | `logs` | `logs`, `invented` | No | `invented` | `logs` shows only masked log files from `demo/logs` |
 | `AIP_MODEL_KEY` | Key of the model server | `none` | Secret | Conditional: if the server asks for one | | Stays in `.env`, which Git ignores |
-| `COMPOSE_FILE` | The Compose files that belong to the demo | set in `.env.example` | List of files | Yes | | Two lines to choose from: PostgreSQL in a container, or the one on your computer |
+| `COMPOSE_FILE` | The Compose files that belong to the demo | set in `.env.example` | List of files | Yes | | Nothing to change. It adds the file for an installed PostgreSQL if its password is set |
 | `COMPOSE_PATH_SEPARATOR` | Separator in that list | `,` | Character | Yes | | Do not change it |
 | `AIP_POSTGRES_USER` | Account of an installed PostgreSQL | `postgres` | Superuser | Conditional: own PostgreSQL | | Used only to create the databases |
-| `AIP_POSTGRES_PASSWORD` | Its password | none | Secret, in single quotes | Conditional: own PostgreSQL | | |
+| `AIP_POSTGRES_PASSWORD` | Its password. If it is set, the demo uses this PostgreSQL and not the container | none | Secret, in single quotes | Conditional: own PostgreSQL | | `demo-setup` says which one is used |
 | `AIP_POSTGRES_PORT` | Its port | `5432` | Port | No | | |
-| `AIP_POSTGRES_RESET` | Deletes the databases of an earlier demo | `no` | `yes`, `no` | No | | `yes` deletes **every** database and account whose name begins with `aip_` |
+| `AIP_POSTGRES_RESET` | Deletes the databases of an earlier demo. `start-fresh` sets it for you, so it is not in `.env.example` | `no` | `yes`, `no` | No | | `yes` deletes the 7 databases that the demo creates, and their accounts |
 
 </details>
 
