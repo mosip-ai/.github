@@ -4,21 +4,21 @@
 
 Find causes, get answers and see risks early, with the evidence shown. IDLantern sits beside a [MOSIP](https://docs.mosip.io/) installation and gives the people who run it five kinds of help: explaining faults, answering questions, predicting capacity, spotting unusual activity and checking scanned documents. It needs no change to MOSIP code, has no way to change registrations or identity data, and can be removed at any time.
 
-![The live flow page shows each registration stage. The biometric check is marked as stopped, with 375 registrations waiting.](https://raw.githubusercontent.com/mosip-ai/.github/main/profile/live-flow.png)
+![The live flow page shows each registration stage. The biometric check is marked as stopped, with 375 registrations waiting.](https://raw.githubusercontent.com/idlantern/.github/main/profile/live-flow.png)
 
 *One example: registrations are stuck, and the live flow shows where. Sample page with invented data.*
 
 > **Where it stands:** all five capabilities are built and run together in a laptop demo with a simulated MOSIP. It has **not yet run beside a real MOSIP**, so it is ready to evaluate, not for production. The code is private for now. **[Ask for a demo or for access](#get-involved)**.
 >
-> IDLantern is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP. The name MOSIP® only says which system it works with, see the [MOSIP trademark policy](https://mosip.io/ip_policy). Some addresses and technical names still contain `mosip-ai`, from an earlier name of this project.
+> IDLantern is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP. The name MOSIP® only says which system it works with, see the [MOSIP trademark policy](https://mosip.io/ip_policy).
 
-This is the overview. For installation, API, operation and every setting, read the **[full documentation](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md)**.
+This is the overview. For installation, API, operation and every setting, read the **[full documentation](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md)**.
 
 **New here?** [Why it exists](#why-it-exists) · [What you get](#what-you-get) · [Where it helps](#where-it-helps) · [What is ready](#what-is-ready-and-what-is-not)
 
 **Evaluating?** [How it works](#how-it-works) · [Security](#security-and-privacy) · [Reliability](#reliability) · [Measured results](#what-was-measured) · [Limits](#known-limits)
 
-**Adopting?** [Your path](#your-path-from-first-look-to-production) · [Try it](#2-try-it-on-a-laptop) · [Install](#4-install-it-and-connect-your-mosip) · [Full documentation](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md)
+**Adopting?** [Your path](#your-path-from-first-look-to-production) · [Try it](#2-try-it-on-a-laptop) · [Install](#4-install-it-and-connect-your-mosip) · [Full documentation](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md)
 
 ---
 
@@ -66,7 +66,7 @@ Also included:
 
 Ask *"Why are registrations stuck at bio-dedupe?"* and get a cause, the numbers behind it and a review by a second person:
 
-![An investigation report names the cause, labels the text written by an AI model, and shows the measurements that prove it.](https://raw.githubusercontent.com/mosip-ai/.github/main/profile/investigation.png)
+![An investigation report names the cause, labels the text written by an AI model, and shows the measurements that prove it.](https://raw.githubusercontent.com/idlantern/.github/main/profile/investigation.png)
 
 *Sample page. The report, its numbers and its times are invented.*
 
@@ -341,10 +341,10 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph mc["Kubernetes cluster of MOSIP"]
-    subgraph ns1["Namespace mosip-ai-addon"]
+    subgraph ns1["Namespace idlantern-addon"]
       c1["aip-collector, 2 pods<br>one reads, one waits"]
     end
-    subgraph ns2["Namespace mosip-ai-documents (optional)"]
+    subgraph ns2["Namespace idlantern-documents (optional)"]
       d1["aip-document, 1 pod<br>no disk"]
     end
     m1["MOSIP namespaces<br>nothing is installed here,<br>except a role to list pods and events"]
@@ -546,7 +546,7 @@ If you use document checks: Packet Manager of MOSIP keeps each document that it 
 | **4. Install** | [Put the platform on its own cluster](#4-install-it-and-connect-your-mosip) | Kubernetes, PostgreSQL, a broker, Keycloak | Login, pages and audit trail work, a restore was tried |
 | **5. Connect** | [Add-on beside a MOSIP **test** site](#4-install-it-and-connect-your-mosip) | Read-only accounts | The profile check shows only expected differences |
 | **6. Trial** | One capability at a time, and compare each result with what people find | Some weeks, and a reviewer | 8 of 10 reviewed causes are right, or the target that you set |
-| **7. Run** | [Operate it](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#operate-it): alerts, backups, approvals, model checks | A team on duty | Two people can switch it off |
+| **7. Run** | [Operate it](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#operate-it): alerts, backups, approvals, model checks | A team on duty | Two people can switch it off |
 | **8. Extend** | [Own stages, models, tools](#make-it-yours) | A developer or operator | |
 
 Start with the operations assistant. It needs no personal data except registration IDs in error records, and shows its value first. Install capacity prediction at the same time, because it needs weeks of history.
@@ -586,7 +586,7 @@ Start with the operations assistant. It needs no personal data except registrati
 
 ### 2. Try it on a laptop
 
-The demo runs the real platform next to a simulated MOSIP with invented data. You need Docker, 16 GB of memory and [access](#get-involved). It starts with a [few commands](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#2-try-it-on-a-laptop). Then you can:
+The demo runs the real platform next to a simulated MOSIP with invented data. You need Docker, 16 GB of memory and [access](#get-involved). It starts with a [few commands](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#2-try-it-on-a-laptop). Then you can:
 
 1. Switch on one of five faults in the simulator, for example a stage that stops reading its queue.
 2. Watch the stage turn red in the **Live flow**, without a reload.
@@ -608,31 +608,31 @@ It works without a language model too. Then the report shows what is unusual and
 
 ### 4. Install it and connect your MOSIP
 
-The platform is installed with one Helm chart, and the add-on beside MOSIP with a second one. You then describe your site in one file: which queues, metrics, pods and logs the add-on may read. The full documentation has the steps and commands for [the platform](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#4-install-it-on-kubernetes) and for [the connection to MOSIP](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#5-connect-your-mosip). To run them you need [access to the code](#get-involved).
+The platform is installed with one Helm chart, and the add-on beside MOSIP with a second one. You then describe your site in one file: which queues, metrics, pods and logs the add-on may read. The full documentation has the steps and commands for [the platform](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#4-install-it-on-kubernetes) and for [the connection to MOSIP](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#5-connect-your-mosip). To run them you need [access to the code](#get-involved).
 
 ## Full documentation
 
-**[Read the full documentation](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md)** if you want to evaluate the details, install the platform or connect your own tools. It repeats this page and adds:
+**[Read the full documentation](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md)** if you want to evaluate the details, install the platform or connect your own tools. It repeats this page and adds:
 
 | You want to | Go to |
 | --- | --- |
-| Start the demo, with every command | [Try it on a laptop](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#2-try-it-on-a-laptop) |
-| Install the platform | [Install it on Kubernetes](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#4-install-it-on-kubernetes) |
-| Connect a MOSIP test site | [Connect your MOSIP](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#5-connect-your-mosip) |
-| Use the API | [Examples, errors and all addresses](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#use-it-from-your-own-tools) |
-| Run it every day | [Alerts, backup, updates and troubleshooting](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#operate-it) |
-| Look up a setting | [Configuration reference](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#configuration-reference) |
+| Start the demo, with every command | [Try it on a laptop](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#2-try-it-on-a-laptop) |
+| Install the platform | [Install it on Kubernetes](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#4-install-it-on-kubernetes) |
+| Connect a MOSIP test site | [Connect your MOSIP](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#5-connect-your-mosip) |
+| Use the API | [Examples, errors and all addresses](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#use-it-from-your-own-tools) |
+| Run it every day | [Alerts, backup, updates and troubleshooting](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#operate-it) |
+| Look up a setting | [Configuration reference](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#configuration-reference) |
 
 ## Make it yours
 
 | You want to | You change | Code needed |
 | --- | --- | --- |
-| Support your country's own stages, error codes or ID formats | A [country pack](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#the-site-file) | No |
+| Support your country's own stages, error codes or ID formats | A [country pack](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#the-site-file) | No |
 | Follow a new MOSIP version | The profile files in `aip-mosip-profiles` | No |
 | Use another model | Its address and name. Measure it first | No |
 | Use ActiveMQ instead of Kafka | `broker.type` and `broker.address` | No |
 | Leave a capability out | `<service>.enabled: false`, or its switch | No |
-| Call it from your own tools | The [API](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md#use-it-from-your-own-tools) and the contracts in `aip-contracts` | In your tool |
+| Call it from your own tools | The [API](https://github.com/idlantern/.github/blob/main/profile/DOCUMENTATION.md#use-it-from-your-own-tools) and the contracts in `aip-contracts` | In your tool |
 | Use another login system | `aip.security.roles-claim`, if it puts roles into the token. Tested with Keycloak only | Perhaps |
 | Know a new kind of error | One entry in the error catalogue of `aip-operations` | Data, then a new build |
 | Know a new kind of cause | A rule in the domain of `aip-operations` | Yes |
@@ -668,7 +668,7 @@ The code repositories are private for now, and no licence has been published yet
 - **Want a demo or access to the code?** Say what you would like to evaluate.
 - **Are you a security, privacy or MOSIP expert?** Critical reviews are welcome.
 
-**[Open an issue](https://github.com/mosip-ai/.github/issues)** to start. Issues are public, so please leave out logs, addresses and personal data. Do not report a security problem in a public issue. Ask for a private contact there instead.
+**[Open an issue](https://github.com/idlantern/.github/issues)** to start. Issues are public, so please leave out logs, addresses and personal data. Do not report a security problem in a public issue. Ask for a private contact there instead.
 
 **If you have access and want to contribute**
 
