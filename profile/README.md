@@ -1,8 +1,8 @@
-# MOSIP AI Platform: full documentation
+# IDLantern
 
-### For the people who run MOSIP: find causes, get answers and see risks early, with the evidence shown
+### Evidence-based AI assistance for teams running MOSIP® installations
 
-The MOSIP AI Platform sits beside a [MOSIP](https://docs.mosip.io/) installation and gives the people who run it five kinds of help: explaining faults, answering questions, predicting capacity, spotting unusual activity and checking scanned documents. It needs no change to MOSIP code, has no way to change registrations or identity data, and can be removed at any time.
+Find causes, get answers and see risks early, with the evidence shown. IDLantern sits beside a [MOSIP](https://docs.mosip.io/) installation and gives the people who run it five kinds of help: explaining faults, answering questions, predicting capacity, spotting unusual activity and checking scanned documents. It needs no change to MOSIP code, has no way to change registrations or identity data, and can be removed at any time.
 
 ![The live flow page shows each registration stage. The biometric check is marked as stopped, with 375 registrations waiting.](https://raw.githubusercontent.com/mosip-ai/.github/main/profile/live-flow.png)
 
@@ -10,9 +10,9 @@ The MOSIP AI Platform sits beside a [MOSIP](https://docs.mosip.io/) installation
 
 > **Where it stands:** all five capabilities are built and run together in a laptop demo with a simulated MOSIP. It has **not yet run beside a real MOSIP**, so it is ready to evaluate, not for production. The code is private for now. **[Ask for a demo or for access](#get-involved)**.
 >
-> This is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP.
+> IDLantern is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP. The name MOSIP® only says which system it works with, see the [MOSIP trademark policy](https://mosip.io/ip_policy). Some addresses and technical names still contain `mosip-ai`, from an earlier name of this project.
 
-This is the full documentation, with installation, API, operation and every setting. For a shorter introduction, read the **[overview](https://github.com/mosip-ai)**.
+This is the overview. For installation, API, operation and every setting, read the **[full documentation](https://github.com/mosip-ai/.github/blob/main/profile/DOCUMENTATION.md)**.
 
 **New here?** [Why it exists](#why-it-exists) · [What you get](#what-you-get) · [Where it helps](#where-it-helps) · [What is ready](#what-is-ready-and-what-is-not)
 
