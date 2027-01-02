@@ -4,15 +4,15 @@
 
 Find causes, get answers and see risks early, with the evidence shown. IDLantern sits beside a [MOSIP](https://docs.mosip.io/) installation and gives the people who run it five kinds of help: explaining faults, answering questions, predicting capacity, spotting unusual activity and checking scanned documents. It needs no change to MOSIP code, has no way to change registrations or identity data, and can be removed at any time.
 
-![The live flow page shows each registration stage. The biometric check is marked as stopped, with 375 registrations waiting.](https://raw.githubusercontent.com/mosip-ai/.github/main/profile/live-flow.png)
+![The live flow page shows each registration stage. The biometric check is marked as stopped, with 375 registrations waiting.](https://raw.githubusercontent.com/idlantern/.github/main/profile/live-flow.png)
 
 *One example: registrations are stuck, and the live flow shows where. Sample page with invented data.*
 
 > **Where it stands:** all five capabilities are built and run together in a laptop demo with a simulated MOSIP. It has **not yet run beside a real MOSIP**, so it is ready to evaluate, not for production. The code is private for now. **[Ask for a demo or for access](#get-involved)**.
 >
-> IDLantern is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP. The name MOSIP® only says which system it works with, see the [MOSIP trademark policy](https://mosip.io/ip_policy). Some addresses and technical names still contain `mosip-ai`, from an earlier name of this project.
+> IDLantern is an independent project. It is not an official MOSIP project and is not endorsed by MOSIP. The name MOSIP® only says which system it works with, see the [MOSIP trademark policy](https://mosip.io/ip_policy).
 
-This is the full documentation, with installation, API, operation and every setting. For a shorter introduction, read the **[overview](https://github.com/mosip-ai)**.
+This is the full documentation, with installation, API, operation and every setting. For a shorter introduction, read the **[overview](https://github.com/idlantern)**.
 
 **New here?** [Why it exists](#why-it-exists) · [What you get](#what-you-get) · [Where it helps](#where-it-helps) · [What is ready](#what-is-ready-and-what-is-not)
 
@@ -66,7 +66,7 @@ Also included:
 
 Ask *"Why are registrations stuck at bio-dedupe?"* and get a cause, the numbers behind it and a review by a second person:
 
-![An investigation report names the cause, labels the text written by an AI model, and shows the measurements that prove it.](https://raw.githubusercontent.com/mosip-ai/.github/main/profile/investigation.png)
+![An investigation report names the cause, labels the text written by an AI model, and shows the measurements that prove it.](https://raw.githubusercontent.com/idlantern/.github/main/profile/investigation.png)
 
 *Sample page. The report, its numbers and its times are invented.*
 
@@ -341,10 +341,10 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph mc["Kubernetes cluster of MOSIP"]
-    subgraph ns1["Namespace mosip-ai-addon"]
+    subgraph ns1["Namespace idlantern-addon"]
       c1["aip-collector, 2 pods<br>one reads, one waits"]
     end
-    subgraph ns2["Namespace mosip-ai-documents (optional)"]
+    subgraph ns2["Namespace idlantern-documents (optional)"]
       d1["aip-document, 1 pod<br>no disk"]
     end
     m1["MOSIP namespaces<br>nothing is installed here,<br>except a role to list pods and events"]
@@ -590,7 +590,7 @@ Start with the operations assistant. It needs no personal data except registrati
 The demo runs the real platform with Kafka, Elasticsearch, Prometheus, PostgreSQL and Keycloak, next to a simulated MOSIP with five faults that you can switch on.
 
 ```bash
-git clone https://github.com/mosip-ai/aip-deployment.git
+git clone https://github.com/idlantern/aip-deployment.git
 cd aip-deployment/demo
 docker login ghcr.io -u YOUR-GITHUB-NAME     # the password is a GitHub token that can read packages
 cp .env.example .env
@@ -652,7 +652,7 @@ The charts have been checked with Helm and accepted by a Kubernetes API server, 
 1. **Get the code and create the namespace.**
 
    ```bash
-   git clone https://github.com/mosip-ai/aip-deployment.git
+   git clone https://github.com/idlantern/aip-deployment.git
    cd aip-deployment
    kubectl apply -f namespaces/ai-platform.yaml
    ```
@@ -728,7 +728,7 @@ connectors:
 
    ```bash
    helm dependency update charts/mosip-addon
-   helm upgrade --install mosip-addon charts/mosip-addon --namespace mosip-ai-addon --values site.yaml
+   helm upgrade --install mosip-addon charts/mosip-addon --namespace idlantern-addon --values site.yaml
    ```
 
 4. **Add the name of the site** to `aip-gateway.sites` and `aip-console.sites` on the platform.
@@ -739,7 +739,7 @@ connectors:
 To leave, uninstall the add-on and delete the accounts. MOSIP is not affected:
 
 ```bash
-helm uninstall mosip-addon --namespace mosip-ai-addon
+helm uninstall mosip-addon --namespace idlantern-addon
 ```
 
 **Good to know:** the two sensitive capabilities need settings in MOSIP. Document checks need a client that is allowed in Packet Manager (`auth.server.admin.allowed.audience`). Fraud checks for ID Authentication need a client with a subscriber role at the WebSub hub.
@@ -1030,7 +1030,7 @@ The times are those of the Kafka setup in `aip-deployment`.
 | Task | How |
 | --- | --- |
 | **Switch a capability off** | Page **Features**, or `PUT /api/v1/features/<name>`. It takes about 30 seconds. If the broker is down, stop the service instead |
-| **Stop everything beside MOSIP** | `helm uninstall mosip-addon --namespace mosip-ai-addon` |
+| **Stop everything beside MOSIP** | `helm uninstall mosip-addon --namespace idlantern-addon` |
 | **Update** | Test site first. `helm upgrade` changes the database, then replaces the pods one after another. Platform first, add-on second |
 | **Go back** | `helm history ai-platform --namespace aip-edge`, then `helm rollback ai-platform <number> --namespace aip-edge --wait`. The database stays as it is |
 | **Back up** | All databases of the platform and the one of Keycloak, with the tool of your PostgreSQL. Keep a copy that the administrators cannot change. Proposed targets, not measured: 15 minutes of lost data at most, back within 4 hours |
@@ -1106,7 +1106,7 @@ Applies to **Kubernetes**, charts `aip-gateway`, `aip-operations`, `aip-knowledg
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `image.repository` | Where the image comes from | `ghcr.io/mosip-ai/NAME` | Image name | No | `registry.example/NAME` | Use your own registry for sites without internet |
+| `image.repository` | Where the image comes from | `ghcr.io/idlantern/NAME` | Image name | No | `registry.example/NAME` | Use your own registry for sites without internet |
 | `image.tag` | Version of the image | `""` (version of the chart) | Tag | No | `0.1.0` | A tag can be moved to other content |
 | `image.digest` | Exact image | `""` | `sha256:` and 64 hex digits | No, recommended in production | `sha256:<64 hex digits>` | Wins over the tag. Protects against an exchanged image |
 | `imagePullSecrets` | Accounts for a private registry | `[]` | List of secret names | Conditional: private registry | `[{ name: registry }]` | Use an account that can only read |
@@ -1181,7 +1181,7 @@ Applies to **Kubernetes**. It has no database and no broker, so only the values 
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `image.repository` | Where the image comes from | `ghcr.io/mosip-ai/aip-console` | Image name | No | | |
+| `image.repository` | Where the image comes from | `ghcr.io/idlantern/aip-console` | Image name | No | | |
 | `image.tag` | Version | `""` (version of the chart) | Tag | No | `0.1.0` | |
 | `image.digest` | Exact image | `""` | `sha256:` and 64 hex digits | No, recommended | | Wins over the tag |
 | `imagePullSecrets` | Accounts for a private registry | `[]` | List | Conditional: private registry | `[{ name: registry }]` | |
@@ -1325,7 +1325,7 @@ Applies to **Kubernetes**, in the cluster of MOSIP. In the chart `mosip-addon`, 
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `image.repository` | Where the image comes from | `ghcr.io/mosip-ai/aip-collector` | Image name | No | | |
+| `image.repository` | Where the image comes from | `ghcr.io/idlantern/aip-collector` | Image name | No | | |
 | `image.tag` | Version | `""` (version of the chart) | Tag | No | | |
 | `image.digest` | Exact image | `""` | `sha256:` and 64 hex digits | No, recommended | | |
 | `imagePullSecrets` | Accounts for a private registry | `[]` | List | Conditional | | |
@@ -1352,7 +1352,7 @@ Applies to **Kubernetes**, in the cluster of MOSIP. In the chart `mosip-addon`, 
 | `networkPolicy.kubernetes` | Where the API server is | `{ port: 443, peers: [] }` | Port and peers | Yes | `{ port: 6443, peers: [{ ipBlock: { cidr: 192.0.2.40/32 } }] }` | Often only the real address and port work |
 | `networkPolicy.sources` | Each source in the site file | `[]` | List of port and peers | Conditional: for each source | `[{ port: 9200, peers: [...] }]` | |
 | `networkPolicy.tracing` | Your OpenTelemetry collector | `{ port: 4318, peers: [] }` | Port and peers | No | | |
-| `priorityClassName` | Lets MOSIP go first | `""`, in `mosip-addon`: `mosip-ai-addon` | Name | No, recommended | `mosip-ai-addon` | |
+| `priorityClassName` | Lets MOSIP go first | `""`, in `mosip-addon`: `idlantern-addon` | Name | No, recommended | `idlantern-addon` | |
 | `nodeSelector` | On which nodes it runs | `{}` | Labels | No | | |
 | `tolerations` | Node taints that it accepts | `[]` | List | No | | |
 
@@ -1360,7 +1360,7 @@ Applies to **Kubernetes**, in the cluster of MOSIP. In the chart `mosip-addon`, 
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `image.repository` | Where the image comes from | `ghcr.io/mosip-ai/aip-document` | Image name | No | | |
+| `image.repository` | Where the image comes from | `ghcr.io/idlantern/aip-document` | Image name | No | | |
 | `image.tag` | Version | `""` (version of the chart) | Tag | No | | |
 | `image.digest` | Exact image | `""` | `sha256:` and 64 hex digits | No, recommended | | |
 | `imagePullSecrets` | Accounts for a private registry | `[]` | List | Conditional | | |
@@ -1381,7 +1381,7 @@ Applies to **Kubernetes**, in the cluster of MOSIP. In the chart `mosip-addon`, 
 | `networkPolicy.packetManager` | Packet Manager of MOSIP | `{ port: 80, peers: [] }` | Port and peers | Yes | | The port of the pod |
 | `networkPolicy.login` | Login service of MOSIP | `{ port: 80, peers: [] }` | Port and peers | Yes | | The port of the pod |
 | `networkPolicy.tracing` | Your OpenTelemetry collector | `{ port: 4318, peers: [] }` | Port and peers | No | | |
-| `priorityClassName` | Lets MOSIP go first | `""` | Name | No, recommended | `mosip-ai-addon` | |
+| `priorityClassName` | Lets MOSIP go first | `""` | Name | No, recommended | `idlantern-addon` | |
 | `nodeSelector` | On which nodes it runs | `{}` | Labels | No | | Use nodes without swap space |
 | `tolerations` | Node taints that it accepts | `[]` | List | No | | |
 
@@ -1415,14 +1415,14 @@ Applies to **Kubernetes**. `ai-platform` installs the services of the platform, 
 
 | Parameter | Purpose and description | Default | Accepted values | Mandatory | Example | Impact and security |
 | --- | --- | --- | --- | --- | --- | --- |
-| `namespaces` | Namespaces of the add-on | `[mosip-ai-addon]` | At least one | No | `[mosip-ai-addon, mosip-ai-documents]` | Add the second one for document checks |
+| `namespaces` | Namespaces of the add-on | `[idlantern-addon]` | At least one | No | `[idlantern-addon, idlantern-documents]` | Add the second one for document checks |
 | `priorityClass.create` | Creates the priority below MOSIP | `true` | `true`, `false` | No | | Needs the right to create a PriorityClass |
-| `priorityClass.name` | Its name | `mosip-ai-addon` | Name | No | | |
+| `priorityClass.name` | Its name | `idlantern-addon` | Name | No | | |
 | `priorityClass.value` | Its value | `-100` | -1 or lower | No | | Kubernetes removes these pods first when a node is short of memory |
 | `quota` | Largest total for each namespace | `requests.cpu: "1"`, `requests.memory: 3Gi`, `limits.memory: 4Gi`, `pods: "8"` | Kubernetes quota | No | | Keeps the add-on from taking resources of MOSIP |
 | `defaults` | For containers that set nothing themselves | requests `{ cpu: 100m, memory: 256Mi }`, limits `{ memory: 512Mi }` | Quantities | No | | |
 | `aip-collector.enabled` | Installs the collector | `true` | `true`, `false` | No | | |
-| `aip-collector.priorityClassName` | Uses the priority above | `mosip-ai-addon` | Name | No | | |
+| `aip-collector.priorityClassName` | Uses the priority above | `idlantern-addon` | Name | No | | |
 
 </details>
 
@@ -1795,7 +1795,7 @@ Applies to **all**.
 | `AIP_MODEL_GETS_PLACES` | See `model.sends.places` | `true` | `true`, `false` | No | | |
 | `AIP_MODEL_GETS_DOCUMENTS` | See `model.sends.documents` | `false` | `true`, `false` | No | | |
 | `AIP_MODEL_SUGGESTS_SOLUTIONS` | See `model.suggestSolutions` | `true` | `true`, `false` | No | | |
-| `AIP_GATEWAY_IMAGE` | Image of the gateway | `aip-gateway:dev` | Image name | No | `ghcr.io/mosip-ai/aip-gateway:main` | The demo uses the published images |
+| `AIP_GATEWAY_IMAGE` | Image of the gateway | `aip-gateway:dev` | Image name | No | `ghcr.io/idlantern/aip-gateway:main` | The demo uses the published images |
 | `AIP_CONSOLE_IMAGE` | Image of the web pages | `aip-console:dev` | Image name | No | | |
 | `AIP_OPERATIONS_IMAGE` | Image of the operations assistant | `aip-operations:dev` | Image name | No | | |
 | `AIP_KNOWLEDGE_IMAGE` | Image of the knowledge assistant | `aip-knowledge:dev` | Image name | No | | |
@@ -1904,7 +1904,7 @@ The code repositories are private for now, and no licence has been published yet
 - **Want a demo or access to the code?** Say what you would like to evaluate.
 - **Are you a security, privacy or MOSIP expert?** Critical reviews are welcome.
 
-**[Open an issue](https://github.com/mosip-ai/.github/issues)** to start. Issues are public, so please leave out logs, addresses and personal data. Do not report a security problem in a public issue. Ask for a private contact there instead.
+**[Open an issue](https://github.com/idlantern/.github/issues)** to start. Issues are public, so please leave out logs, addresses and personal data. Do not report a security problem in a public issue. Ask for a private contact there instead.
 
 **If you have access and want to contribute**
 
