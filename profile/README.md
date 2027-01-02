@@ -77,7 +77,7 @@ Each advantage comes from a decision in the design, not from a promise. With acc
 | Advantage | The decision behind it | What it gives you |
 | --- | --- | --- |
 | **Evidence first** | Code calculates the evidence. The model may only choose among causes that the evidence supports, and code checks every claim | A report you can verify line by line |
-| **Useful without an AI model** | Fixed rules find what is unusual, and a catalogue of 40 kinds of errors explains the log. The model names the cause and puts it into words | You can start before you have approved a model |
+| **Useful without an AI model** | Fixed rules find what is unusual, and a catalogue of 40 kinds of errors explains the log. If the log shows a fault, they name its cause. The model explains causes that the log does not show, and words the report | You can start before you have approved a model |
 | **Private at the source** | The add-on rewrites each log message from approved texts at the MOSIP site and drops the rest | Free log text never leaves the site |
 | **Free choice of model** | One standard interface, a benchmark to measure a model first, and an end date for its approval | You can change the model without changing code, and run it on your own hardware |
 | **Suggests, never acts** | No component can change registrations, settings or services of MOSIP | A wrong result stays a suggestion until a person acts on it |
@@ -312,7 +312,7 @@ sequenceDiagram
 ```
 
 - **State:** after each step the investigation is saved. If its instance stops, another one goes on.
-- **No model, or the model fails:** the report shows what is unusual, its evidence, the log errors explained by rules, and the reason why no cause is named.
+- **No model, or the model fails:** the report shows what is unusual, its evidence, and the log errors explained by rules. If the log shows a fault, its cause is named and the report goes to a reviewer. If not, the report gives the reason why no cause is named.
 - **A claim without evidence** is refused once and explained again. If it fails again, it is left out.
 - **Too long:** an investigation ends after 5 minutes at most, the log search at the site after 60 seconds. Both are settings.
 
@@ -594,7 +594,7 @@ The demo runs the real platform next to a simulated MOSIP with invented data. Yo
 4. Sign in as a second person and confirm or reject the report. The person who asked cannot do it.
 5. Ask the knowledge assistant something that its documents answer, and something that they do not.
 
-It works without a language model too. Then the report shows what is unusual and its evidence, but no written cause.
+It works without a language model too. Then the report shows what is unusual and its evidence. It names a cause only if the log shows one.
 
 ### 3. Decide
 
